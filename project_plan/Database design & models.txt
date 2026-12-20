@@ -1,0 +1,33 @@
+Design and implement the complete MySQL database for ZeroTwoShop using Laravel migrations, Eloquent models, factories, and seeders.
+
+Create the necessary database tables:
+
+Users
+Admins or admin roles
+Categories
+Products
+Product images
+Product sizes
+Inventory
+Carts and cart items
+Orders
+Order items
+Customer addresses
+Coupons
+Reviews
+Store settings
+
+Requirements:
+
+Establish proper primary keys and foreign key relationships.
+Define Eloquent model relationships.
+Support multiple jersey sizes with individual stock quantities.
+Store product prices and order prices accurately.
+Include order status and payment status.
+Add timestamps and appropriate indexes.
+Create realistic sample jersey products and categories through seeders.
+Avoid duplicate or unnecessary database structures.
+
+Make sure the database supports the complete ecommerce workflow and can be extended in the future.
+
+Run migrations and verify that all relationships work correctly.

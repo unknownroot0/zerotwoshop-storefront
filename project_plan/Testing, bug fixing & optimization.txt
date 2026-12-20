@@ -1,0 +1,54 @@
+Perform a complete end-to-end quality assurance review of the ZeroTwoShop Laravel ecommerce website.
+
+The goal is to ensure the entire application works reliably before deployment.
+
+Functional Testing
+
+Test the following:
+
+Customer registration and login.
+Password reset.
+Product browsing and searching.
+Category filtering.
+Jersey size selection.
+Add to cart and remove from cart.
+Quantity updates.
+Stock validation.
+Checkout form validation.
+Inside Dhaka delivery charge (৳80).
+Outside Dhaka delivery charge (৳160).
+International delivery restriction.
+Cash on Delivery.
+Order placement.
+Order confirmation.
+Customer order history.
+Admin product management.
+Category management.
+Order management.
+Inventory management.
+Admin roles and permissions.
+UI/UX Testing
+Check all pages for broken layouts.
+Verify desktop, tablet, and mobile responsiveness.
+Check navigation and all buttons.
+Fix broken images and links.
+Verify forms and validation messages.
+Ensure consistent branding throughout the website.
+Performance
+Optimize database queries.
+Prevent N+1 query problems.
+Optimize image loading.
+Implement pagination.
+Use caching where appropriate.
+Improve page loading speed.
+Final Requirements
+Write and run Laravel unit and feature tests.
+Fix all discovered bugs.
+Remove unnecessary code and debugging output.
+Check Laravel logs for errors.
+Verify database migrations and relationships.
+Ensure no major feature is left incomplete.
+
+IMPORTANT: Do not simply report that the application works. Actually inspect, test, and fix the existing codebase. Do not redesign the approved frontend.
+
+Deliver a stable, secure, fully functional ZeroTwoShop ecommerce website ready for deployment.

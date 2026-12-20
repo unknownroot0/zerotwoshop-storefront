@@ -1,0 +1,40 @@
+Implement a complete shopping cart and checkout system for ZeroTwoShop using Laravel.
+
+Shopping Cart
+Add jerseys to cart.
+Select jersey sizes.
+Update product quantities.
+Remove products.
+Display product images and details.
+Calculate subtotal dynamically.
+Prevent adding quantities beyond available stock.
+Preserve cart contents across page navigation.
+Support guest and authenticated customer carts.
+Checkout
+
+Create a professional checkout page containing:
+
+Customer full name.
+Phone number.
+Email address.
+Delivery country.
+Delivery location.
+Full shipping address.
+Order notes.
+Order summary.
+Subtotal.
+Delivery charge.
+Discount.
+Grand total.
+Order Placement
+Validate all checkout information.
+Verify product availability and prices on the server.
+Create orders and order items in MySQL.
+Generate unique order numbers.
+Clear the cart after successful placement.
+Display an order confirmation page.
+Prevent duplicate order submissions.
+
+Use Laravel controllers, validation, Eloquent relationships, and database transactions.
+
+IMPORTANT: All calculations must be performed securely on the backend. Do not trust prices or totals submitted from JavaScript.

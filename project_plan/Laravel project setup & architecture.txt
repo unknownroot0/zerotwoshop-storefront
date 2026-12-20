@@ -1,0 +1,19 @@
+Set up the foundation for ZeroTwoShop, a premium football jersey ecommerce website built with Laravel and MySQL.
+
+First, analyze the existing project and its approved frontend prototype.
+
+Requirements:
+
+Set up a clean Laravel project architecture.
+Use Laravel Blade for frontend templates.
+Use MySQL as the database.
+Organize controllers, models, middleware, services, and routes properly.
+Create reusable Blade components for header, footer, navigation, product cards, and other shared UI elements.
+Configure public assets (CSS, JavaScript, images).
+Set up environment configuration.
+Prepare separate customer-facing and admin route structures.
+Follow Laravel best practices and security standards.
+
+IMPORTANT: Do not redesign the existing frontend. Preserve the approved ZeroTwoShop UI and prepare the architecture to integrate it into Laravel.
+
+Before implementation, inspect the project structure and provide a brief development plan. Then implement the foundation.

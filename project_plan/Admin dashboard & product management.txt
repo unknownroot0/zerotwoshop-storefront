@@ -1,0 +1,48 @@
+Build a complete Laravel admin dashboard for ZeroTwoShop.
+
+Create a professional, responsive admin interface that matches the ZeroTwoShop brand identity.
+
+Dashboard Overview
+Total revenue.
+Total orders.
+Total customers.
+Total products.
+Recent orders.
+Sales analytics charts.
+Low-stock alerts.
+Product Management
+
+Implement complete CRUD functionality:
+
+Add, edit, view, and delete products.
+Product name, slug, description, and pricing.
+Regular price and sale price.
+Upload multiple jersey images.
+Assign product categories.
+Manage teams, seasons, and jersey types.
+Manage jersey sizes (S, M, L, XL, XXL).
+Set individual stock quantities for each size.
+Featured and bestseller product options.
+Product availability and stock status.
+Category Management
+Create, edit, and delete categories.
+Upload category images.
+Manage category descriptions.
+Display category-wise product counts.
+Admin Interface
+Responsive sidebar navigation.
+Dashboard cards and charts.
+Searchable and filterable tables.
+Pagination.
+Confirmation dialogs.
+Success and error notifications.
+Clean forms and image previews.
+Technical Requirements
+Use Laravel controllers, models, migrations, and validation.
+Use Eloquent ORM.
+Store uploaded images securely.
+Validate image formats and file sizes.
+Implement proper authorization for admin routes.
+Use reusable Blade components.
+
+IMPORTANT: Build actual working backend functionality, not just static dashboard screens. Connect all management features to the existing ZeroTwoShop database and preserve the established project architecture.

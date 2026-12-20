@@ -1,0 +1,135 @@
+ZeroTwoShop – Frontend Design Guidelines
+1. Design Philosophy
+
+ZeroTwoShop must have a minimalistic, modern, premium ecommerce design.
+
+The primary focus is:
+
+Simplicity.
+Smoothness.
+Visual consistency.
+Excellent usability.
+Clean layouts.
+Fast and responsive interactions.
+
+Less is more. Avoid unnecessary design elements, excessive decorations, and cluttered layouts.
+
+The website should feel like a professionally designed sportswear brand.
+
+2. Visual Identity
+Minimal and clean interface.
+Neutral backgrounds with carefully selected accent colors.
+Modern typography.
+Consistent spacing and alignment.
+Subtle borders and shadows.
+High-quality jersey photography.
+Clear visual hierarchy.
+Consistent buttons, cards, and form elements.
+
+Avoid excessive gradients, glowing effects, heavy shadows, and unnecessary rounded containers.
+
+3. Animations & Smoothness
+
+Smoothness is one of the highest priorities.
+
+Implement:
+
+Smooth page transitions where appropriate.
+Subtle hover animations.
+Smooth dropdown menus.
+Animated cart interactions.
+Smooth product image transitions.
+Subtle loading states and skeletons.
+Smooth mobile navigation.
+Gentle modal and popup animations.
+Responsive button feedback.
+
+Animations should feel natural and lightweight.
+
+Avoid:
+
+Excessive motion.
+Unnecessary bouncing effects.
+Aggressive transitions.
+Long animation durations.
+Animations that reduce performance.
+
+Prefer CSS transitions and lightweight JavaScript over heavy animation libraries.
+
+4. Navigation
+Clean and minimal navigation bar.
+Clear page hierarchy.
+Simple dropdown menus.
+Responsive mobile navigation.
+Consistent header across pages.
+Easily accessible shopping cart.
+Clear active navigation states.
+
+Navigation should always feel intuitive.
+
+5. Product Design
+
+Product cards should feature:
+
+Large, high-quality jersey images.
+Clean product titles.
+Clear pricing.
+Subtle hover effects.
+Minimal badges for new arrivals and discounts.
+Consistent image proportions.
+Easy access to product details.
+
+Product pages should prioritize product imagery, sizes, pricing, and purchasing actions.
+
+6. Responsive Design
+
+Design mobile-first.
+
+Ensure:
+
+Consistent layouts across screen sizes.
+Comfortable touch targets.
+Proper image scaling.
+Responsive product grids.
+Mobile-friendly checkout forms.
+No horizontal overflow.
+Smooth mobile navigation.
+7. Performance
+Keep CSS and JavaScript lightweight.
+Optimize images.
+Use lazy loading.
+Avoid unnecessary libraries.
+Minimize layout shifts.
+Avoid expensive animations.
+Ensure fast page interactions.
+8. Design Consistency
+
+Maintain one consistent design system across:
+
+Homepage.
+Shop.
+Jersey details.
+Cart.
+Checkout.
+Customer dashboard.
+Login and registration.
+Admin dashboard.
+
+Use reusable components and consistent spacing, typography, colors, and interaction patterns.
+
+9. Important Rules for AI Agents
+Never redesign existing approved UI without permission.
+Do not add unnecessary UI elements.
+Prioritize usability over decoration.
+Keep every page visually consistent.
+Maintain smooth interactions without sacrificing performance.
+Ensure all interactive elements provide proper feedback.
+Avoid generic ecommerce template aesthetics.
+Preserve the ZeroTwoShop brand identity.
+Final Design Goal
+
+Create a minimalistic, premium, smooth, and modern jersey shopping experience.
+
+The website should feel effortless to navigate, visually clean, and professionally crafted.
+
+Design philosophy: Minimal UI. Maximum smoothness. Effortless shopping.
