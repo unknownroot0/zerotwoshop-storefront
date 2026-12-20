@@ -1,0 +1,62 @@
+ZeroTwoShop – AI Development Prompt Sequence
+
+Project: ZeroTwoShop Framework: Laravel + MySQL + Blade Frontend: HTML, CSS, JavaScript Project Type: Jersey Ecommerce Website
+
+DEVELOPMENT ORDER
+
+Execute the following prompt files in the exact order listed.
+
+Phase 1 – Foundation
+01-project-setup.txt
+02-database-design.txt
+03-frontend-integration.txt
+Phase 2 – Admin & Customer System
+04-admin-dashboard.txt
+05-customer-authentication.txt
+Phase 3 – Ecommerce Functionality
+06-shopping-cart-checkout.txt
+07-delivery-payment.txt
+Phase 4 – Management & Security
+08-order-inventory-management.txt
+09-security-permissions.txt
+Phase 5 – Finalization
+10-testing-optimization.txt
+IMPORTANT INSTRUCTIONS FOR THE AI AGENT
+Read and understand the existing project before starting.
+Execute prompts sequentially, never skipping a development phase.
+Always inspect existing code before creating or modifying files.
+Do not overwrite working features unnecessarily.
+Maintain a consistent database architecture throughout development.
+Preserve the approved ZeroTwoShop frontend design.
+Reuse existing models, controllers, components, and services whenever appropriate.
+Test each module before proceeding to the next prompt.
+Fix errors before moving forward.
+Keep the project fully integrated rather than creating isolated modules.
+PROJECT RULES
+Framework: Laravel
+Database: MySQL
+Template Engine: Blade
+Currency: BDT (৳)
+Default Country: Bangladesh
+Inside Dhaka Delivery: ৳80
+Outside Dhaka Delivery: ৳160
+Payment Method: Cash on Delivery initially.
+International Delivery: Unavailable.
+FINAL OBJECTIVE
+
+Deliver a complete, responsive, secure, and fully functional ZeroTwoShop jersey ecommerce website with a customer storefront and a separate admin dashboard.
+
+The approved frontend design must remain consistent throughout development.
+
+Do not consider the project complete until all modules are integrated and tested.
+
+
+FRONTEND DESIGN GUIDELINE – MANDATORY
+
+Before executing any development prompt, read 00-FRONTEND-DESIGN-GUIDELINE.txt.
+
+These design guidelines apply to every frontend component, customer page, admin page, and future UI modification.
+
+All AI agents must follow the same design system. Never introduce inconsistent styling or unnecessary visual complexity.
+
+Minimalism, smoothness, usability, and performance are the primary design priorities.

@@ -1,0 +1,26 @@
+Implement a complete customer authentication and account management system for ZeroTwoShop using Laravel.
+
+Authentication
+Customer registration.
+Login and logout.
+Forgot password and password reset.
+Secure password hashing.
+Form validation and error messages.
+Session management.
+Customer Account Dashboard
+Customer profile.
+Edit personal information.
+Change password.
+Manage shipping addresses.
+View previous orders.
+View individual order details.
+Track order status.
+Requirements
+Use Laravel authentication and middleware.
+Customers must only access their own account and orders.
+Protect authenticated routes.
+Maintain the existing ZeroTwoShop frontend design.
+Create responsive login, registration, and account pages.
+Use reusable Blade components.
+
+Make everything functional with proper backend validation. Do not use mock authentication or hardcoded customer data.

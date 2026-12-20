@@ -1,0 +1,39 @@
+Implement a complete order management and inventory management system for ZeroTwoShop using Laravel.
+
+Order Management
+Display all customer orders in the admin dashboard.
+View complete order details.
+Search orders by order number, customer name, and phone number.
+Filter orders by date, payment status, and order status.
+View customer information and delivery address.
+View ordered jerseys, sizes, quantities, and prices.
+Print and download order invoices.
+Order Status Management
+
+Support the following statuses:
+
+Pending
+Confirmed
+Processing
+Shipped
+Delivered
+Cancelled
+
+Allow administrators to update order statuses and customers to view their order progress.
+
+Inventory Management
+Track stock for individual jersey sizes.
+Automatically reduce stock after successful order placement.
+Restore stock when an eligible order is cancelled.
+Prevent orders when stock is insufficient.
+Display low-stock alerts.
+Allow administrators to manually adjust inventory.
+Maintain inventory movement history.
+Requirements
+Use Laravel transactions for order and stock operations.
+Prevent duplicate stock deductions.
+Maintain accurate order records.
+Implement proper authorization.
+Keep the existing admin dashboard design consistent.
+
+Ensure the complete order lifecycle works correctly.

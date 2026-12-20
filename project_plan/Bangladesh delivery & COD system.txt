@@ -1,0 +1,50 @@
+Implement the delivery and payment management system for ZeroTwoShop, specifically designed for customers in Bangladesh.
+
+Delivery Configuration
+
+Default delivery country: Bangladesh.
+
+Delivery charges:
+
+Inside Dhaka: ৳80.
+Outside Dhaka: ৳160.
+Country Selection
+Bangladesh should be selected by default.
+Allow customers to change their delivery country.
+If a customer selects any country other than Bangladesh, display:
+
+"Sorry! Delivery to this location is currently unavailable. International delivery is coming soon!"
+
+Disable checkout/order placement for unsupported countries.
+Allow customers to select Inside Dhaka or Outside Dhaka when Bangladesh is selected.
+Delivery Calculation
+Automatically calculate the delivery fee.
+Inside Dhaka = ৳80.
+Outside Dhaka = ৳160.
+Update the checkout total dynamically.
+Recalculate and validate the charge on the Laravel backend.
+Save delivery information with the order.
+Payment System
+
+Initially support:
+
+Cash on Delivery (COD).
+
+Payment management:
+
+Payment method.
+Payment status: Pending, Paid, Unpaid.
+Admin ability to update payment status.
+Display payment information in customer order details.
+Admin Settings
+
+Allow administrators to manage:
+
+Inside Dhaka delivery charge.
+Outside Dhaka delivery charge.
+International delivery availability.
+Default currency (BDT).
+
+Keep the architecture ready for future integration with bKash, Nagad, and SSLCommerz.
+
+IMPORTANT: Do not implement fake payment gateways. Only implement COD for now. Ensure delivery restrictions and calculations are enforced on the backend, not just through frontend JavaScript.

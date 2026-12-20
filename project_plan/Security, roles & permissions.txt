@@ -1,0 +1,36 @@
+Perform a security-focused implementation and improvement of the ZeroTwoShop Laravel application.
+
+Admin Roles
+
+Implement role-based access control:
+
+Super Admin: Full system access.
+Staff: Restricted access based on assigned permissions.
+Security Requirements
+Protect all admin routes using middleware.
+Prevent customers from accessing admin functionality.
+Prevent unauthorized access to other customers' orders.
+Use Laravel validation for all forms.
+Use CSRF protection.
+Use Eloquent ORM and parameterized queries.
+Secure file uploads and image handling.
+Apply secure password hashing.
+Prevent mass-assignment vulnerabilities.
+Validate prices, discounts, stock, and delivery charges on the backend.
+Prevent unauthorized order modifications.
+Protect sensitive configuration and environment variables.
+Activity Logs
+
+Track important admin actions:
+
+Product creation and updates.
+Product deletion.
+Order status changes.
+Inventory adjustments.
+Payment status changes.
+Settings modifications.
+Important
+
+Review the existing codebase for security vulnerabilities and fix them.
+
+Do not break existing ecommerce functionality while implementing security improvements. Follow Laravel security best practices.

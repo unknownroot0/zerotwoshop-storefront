@@ -1,0 +1,31 @@
+Now integrate the approved ZeroTwoShop HTML, CSS, and JavaScript frontend prototype into Laravel using Blade templates.
+
+IMPORTANT: Preserve the original design as closely as possible. Do not redesign, simplify, or replace existing UI elements.
+
+Convert the existing pages into reusable Laravel Blade templates:
+
+Homepage
+Shop / All Jerseys
+Jersey Details
+Shopping Cart
+Checkout
+Order Confirmation
+My Orders
+
+Requirements:
+
+Create a reusable master layout.
+Use Blade components for shared navigation, header, footer, and product cards.
+Convert static product sections into dynamic Blade loops.
+Load products and categories from the database.
+Connect product detail pages using dynamic product IDs or slugs.
+Maintain existing animations, responsiveness, and styling.
+Ensure all navigation links work.
+Keep CSS and JavaScript organized.
+Use Laravel asset helpers correctly.
+
+Use realistic seeded jersey products and images.
+
+The final Laravel frontend should look almost identical to the approved prototype, but its content should now be dynamically rendered through Laravel and MySQL.
+
+Do not leave static placeholder functionality where dynamic functionality is expected.
