@@ -52,7 +52,7 @@
     const body = m.leagues
       ? m.leagues.map((l) => `<p class="dn-h">${esc(l.name)}</p>${l.teams.map((x) => `<a href="${x.href}"><span>${esc(x.t)}</span><small>${x.n}</small></a>`).join("")}`).join("")
       : m.teams.map((x) => `<a href="${x.href}"><span>${esc(x.t)}</span><small>${x.n}</small></a>`).join("");
-    return `<details class="dn"><summary>${m.label}</summary><div class="dn-body"><a class="dn-all" href="${m.all}">${m.allLabel}</a>${body}</div></details>`;
+    return `<details class="dn"><summary>${Z.t(m.label)}</summary><div class="dn-body"><a class="dn-all" href="${m.all}">${m.allLabel}</a>${body}</div></details>`;
   }
 
   /* ---------- chrome ---------- */
@@ -66,16 +66,16 @@
     $("#siteHeader").innerHTML = `<div class="wrap hrow">
 <button type="button" class="icon-btn burger" data-action="openNav" aria-label="Open menu">${icon("menu", 24)}</button>
 <a class="logo" href="#/" aria-label="ZeroTwoShop home">ZeroTwo<em>Shop</em></a>
-<form class="hsearch" role="search" data-form="hsearch" autocomplete="off"><label class="sr-only" for="hq">Search jerseys</label>${icon("search", 20)}<input id="hq" type="search" placeholder="Search jerseys, clubs, national teams" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" data-input="hsuggest"><div class="suggest" id="suggest" role="listbox" hidden></div></form>
-<div class="hactions"><a class="icon-btn" href="${acct}" aria-label="${S.user ? "My account" : "Log in"}">${icon("user", 22)}</a>
-<a class="icon-btn" href="#/wishlist" aria-label="Wishlist">${icon("heart", 22)}<span class="count" data-wish-count hidden>0</span></a>
-<button type="button" class="icon-btn" data-action="openCart" aria-label="Open cart">${icon("bag", 22)}<span class="count" data-cart-count hidden>0</span></button></div></div>
+<form class="hsearch" role="search" data-form="hsearch" autocomplete="off"><label class="sr-only" for="hq">${Z.t("Search jerseys, clubs, national teams")}</label>${icon("search", 20)}<input id="hq" type="search" placeholder="${Z.t("Search jerseys, clubs, national teams")}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" data-input="hsuggest"><div class="suggest" id="suggest" role="listbox" hidden></div></form>
+<div class="hactions"><button type="button" class="icon-btn lang-btn" data-action="toggleLang" aria-label="${Z.lang() === "en" ? "বাংলাতে পরিবর্তন করুন" : "Switch to English"}" title="${Z.lang() === "en" ? "বাংলা" : "English"}">${Z.lang() === "en" ? "বাং" : "EN"}</button><a class="icon-btn" href="${acct}" aria-label="${S.user ? Z.t("My account") : Z.t("Log in")}">${icon("user", 22)}</a>
+<a class="icon-btn" href="#/wishlist" aria-label="${Z.t("Wishlist")}">${icon("heart", 22)}<span class="count" data-wish-count hidden>0</span></a>
+<button type="button" class="icon-btn" data-action="openCart" aria-label="${Z.t("Open cart")}">${icon("bag", 22)}<span class="count" data-cart-count hidden>0</span></button></div></div>
 <nav class="nav-row" aria-label="Main"><div class="wrap">
-<a href="#/shop" class="nav-top">Shop all</a>
-${MENU.map((m) => `<div class="nav-item"><button type="button" class="nav-top nav-btn${m.id === "wc" ? " nav-wc" : ""}" data-action="toggleMega" data-id="${m.id}" aria-expanded="false" aria-controls="mm-${m.id}">${m.label}${icon("down", 16)}</button>${panelHTML(m)}</div>`).join("")}
-${PLAIN.map((l) => `<a href="${l[0]}" class="nav-top ${l[2] || ""}">${l[1]}</a>`).join("")}<a href="#/track" class="nav-top push">Track order</a></div></nav>`;
+<a href="#/shop" class="nav-top">${Z.t("Shop all")}</a>
+${MENU.map((m) => `<div class="nav-item"><button type="button" class="nav-top nav-btn${m.id === "wc" ? " nav-wc" : ""}" data-action="toggleMega" data-id="${m.id}" aria-expanded="false" aria-controls="mm-${m.id}">${Z.t(m.label)}${icon("down", 16)}</button>${panelHTML(m)}</div>`).join("")}
+${PLAIN.map((l) => `<a href="${l[0]}" class="nav-top ${l[2] || ""}">${Z.t(l[1])}</a>`).join("")}<a href="#/track" class="nav-top push">${Z.t("Track order")}</a></div></nav>`;
 
-    $("#navDrawer").innerHTML = `<div class="drawer-head"><a class="logo" href="#/">ZeroTwo<em>Shop</em></a><button type="button" class="icon-btn" data-action="closeDrawer" aria-label="Close menu">${icon("close")}</button></div><nav class="drawer-nav" aria-label="Menu"><a href="#/">Home</a><a href="#/shop">Shop all</a>${MENU.map(drawerGroup).join("")}${PLAIN.map((l) => `<a href="${l[0]}" class="${l[2] || ""}">${l[1]}</a>`).join("")}<a href="#/track">Track order</a><a href="#/wishlist">Wishlist</a><a href="${acct}">${S.user ? "My account" : "Log in or register"}</a><a href="#/contact">Contact us</a>${S.user ? `<button type="button" data-action="logout">Log out</button>` : ""}</nav>`;
+    $("#navDrawer").innerHTML = `<div class="drawer-head"><a class="logo" href="#/">ZeroTwo<em>Shop</em></a><button type="button" class="icon-btn" data-action="closeDrawer" aria-label="Close menu">${icon("close")}</button></div><nav class="drawer-nav" aria-label="Menu"><a href="#/">${Z.t("Home")}</a><a href="#/shop">${Z.t("Shop all")}</a>${MENU.map(drawerGroup).join("")}${PLAIN.map((l) => `<a href="${l[0]}" class="${l[2] || ""}">${Z.t(l[1])}</a>`).join("")}<a href="#/track">${Z.t("Track order")}</a><a href="#/wishlist">${Z.t("Wishlist")}</a><a href="${acct}">${S.user ? Z.t("My account") : Z.t("Log in or register")}</a><a href="#/contact">${Z.t("Contact us")}</a>${S.user ? `<button type="button" data-action="logout">${Z.t("Log out")}</button>` : ""}</nav>`;
 
     $("#siteFooter").innerHTML = `<div class="wrap"><div class="foot-grid">
 <div class="foot-brand"><a class="logo" href="#/">ZeroTwo<em>Shop</em></a><p>Premium football jerseys for fans in Bangladesh. Player-version kits, honest prices, cash on delivery.</p><ul class="paybadges" aria-label="Payment methods"><li>COD</li><li>bKash*</li><li>Nagad*</li><li>Card*</li></ul><p class="fine">*As supported by the live payment gateway</p></div>
@@ -114,6 +114,7 @@ ${PLAIN.map((l) => `<a href="${l[0]}" class="nav-top ${l[2] || ""}">${l[1]}</a>`
 
   Z.actions.dismissBar = (el) => { try { sessionStorage.setItem("zts_dis_" + el.dataset.k, "1"); } catch (e) {} el.closest(".demobar,.announce").remove(); };
   Z.actions.openNav = () => Z.openDrawer("navDrawer");
+  Z.actions.toggleLang = () => Z.toggleLang();
 
   /* ---------- search with suggestions ---------- */
   const sug = () => $("#suggest"), inp = () => $("#hq");

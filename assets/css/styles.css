@@ -483,3 +483,7 @@ h1:focus,h2:focus{outline:0}
 .pd-rate{font-size:14px} .pd-short{font-size:14.5px;line-height:1.6} .opt-msg{font-size:13.5px} .acc summary{font-size:15px} .facts p{font-size:14px} .spec{font-size:14px} .sku{font-size:12px}
 .crumbs{font-size:13px} .review blockquote{font-size:14.5px} .rev-meta,.review figcaption{font-size:13px}
 .buyrow .btn-lg{white-space:nowrap}
+
+/* ---------- language toggle ---------- */
+.lang-btn{font:700 13px/1 var(--f-b);width:auto;min-width:44px;padding:0 8px;border:1px solid var(--line);border-radius:var(--r-s)}
+.lang-btn:hover{background:var(--bg);text-decoration:none}

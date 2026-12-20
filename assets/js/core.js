@@ -184,6 +184,39 @@
     Z.save(); Z.syncBadges(); return i < 0;
   };
   Z.pushRecent = (id) => { S.recent = [id].concat(S.recent.filter((x) => x !== id)).slice(0, 8); Z.save(); };
+
+  /* ---------- i18n (English / Bengali UI chrome) ---------- */
+  const LKEY = "zts_lang";
+  let lang;
+  try { lang = localStorage.getItem(LKEY) === "bn" ? "bn" : "en"; } catch (e) { lang = "en"; }
+  const DICT = {
+    en: {
+      "Shop all": "Shop all", "Club jerseys": "Club jerseys", "World Cup 2026": "World Cup 2026",
+      "National teams": "National teams", "Retro": "Retro", "New arrivals": "New arrivals", "Sale": "Sale",
+      "Track order": "Track order", "Search jerseys, clubs, national teams": "Search jerseys, clubs, national teams",
+      "Open menu": "Open menu", "Log in": "Log in", "My account": "My account", "Wishlist": "Wishlist", "Open cart": "Open cart",
+      "ZeroTwoShop home": "ZeroTwoShop home", "Home": "Home", "Log in or register": "Log in or register", "Contact us": "Contact us", "Log out": "Log out",
+      "Recently viewed": "Recently viewed", "You may also like": "You may also like", "View all": "View all",
+    },
+    bn: {
+      "Shop all": "সব কিনুন", "Club jerseys": "ক্লাব জার্সি", "World Cup 2026": "ওয়ার্ল্ড কাপ ২০২৬",
+      "National teams": "জাতীয় দল", "Retro": "রেট্রো", "New arrivals": "নতুন কালেকশন", "Sale": "সেল",
+      "Track order": "অর্ডার ট্র্যাক", "Search jerseys, clubs, national teams": "জার্সি, ক্লাব, দল খুঁজুন",
+      "Open menu": "মেনু খুলুন", "Log in": "লগ ইন", "My account": "আমার অ্যাকাউন্ট", "Wishlist": "উইশলিস্ট", "Open cart": "কার্ট খুলুন",
+      "ZeroTwoShop home": "জিরোটুশপ হোম", "Home": "হোম", "Log in or register": "লগ ইন বা রেজিস্টার", "Contact us": "যোগাযোগ", "Log out": "লগ আউট",
+      "Recently viewed": "সদ্য দেখেছেন", "You may also like": "আপনার পছন্দ হতে পারে", "View all": "সব দেখুন",
+    },
+  };
+  Z.lang = () => lang;
+  Z.t = (s) => (DICT[lang] || DICT.en)[s] || s;
+  Z.setLang = (l) => {
+    lang = l === "bn" ? "bn" : "en";
+    try { localStorage.setItem(LKEY, lang); } catch (e) {}
+    document.documentElement.setAttribute("lang", lang);
+    Z.renderChrome(); Z.render();
+  };
+  Z.toggleLang = () => Z.setLang(lang === "en" ? "bn" : "en");
+  if (lang !== "en") document.addEventListener("DOMContentLoaded", () => document.documentElement.setAttribute("lang", lang));
   Z.syncBadges = () => {
     const set = (sel, n) => Z.$$(sel).forEach((el) => { el.textContent = n; el.hidden = !n; });
     set("[data-cart-count]", S.cart.reduce((a, l) => a + l.qty, 0));

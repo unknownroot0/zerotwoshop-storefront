@@ -325,6 +325,12 @@ ${ready || out ? "" : `<p class="opt-msg center-m">Choose a size to add this jer
 <p class="hint">Reviews are shown from verified orders only. This demo uses sample reviews.</p>`;
   }
 
+  function recentlyViewedHTML(excludeId) {
+    const rv = S.recent.map(Z.byId).filter((x) => x && x.id !== +excludeId).slice(0, 4);
+    if (rv.length < 2) return "";
+    return `<section class="sec-tight">${head(Z.t("Recently viewed"))}${grid(rv)}</section>`;
+  }
+
   Z.route("/product/:id", ({ params }) => {
     const p = Z.byId(params.id); if (!p) return Z.notFound();
     const pre = takePrefill(p.id);
@@ -333,7 +339,7 @@ ${ready || out ? "" : `<p class="opt-msg center-m">Choose a size to add this jer
     const rel = Z.PRODUCTS.filter((x) => x.id !== p.id && (x.club === p.club || x.cat === p.cat)).sort((a, b) => (b.club === p.club) - (a.club === p.club) || b.sales - a.sales).slice(0, 4);
     const html = `<section class="wrap pdp-wrap"><div class="pdp"><div class="pdp-gallery" id="pdGallery">${galleryHTML()}</div><div class="pdp-buy" id="pdBuy">${buyHTML()}</div></div>
 <section class="reviews-sec" id="reviews" aria-labelledby="revTitle"><h2 class="display h-md" id="revTitle">Reviews</h2><div id="revBody">${reviewsHTML("new")}</div></section>
-<section class="sec-tight">${head("You may also like", "#/shop", "View all")}${grid(rel)}</section></section>
+<section class="sec-tight">${head("You may also like", "#/shop", "View all")}${grid(rel)}</section>${recentlyViewedHTML(p.id)}</section>
 <div class="stickybuy"><div><b id="stickyPrice">${BD(Z.unit(p, null, "player").now)}</b><span>${esc(Z.short(p))}</span></div><button type="button" class="btn btn-accent" data-action="pdAdd" ${p.stock === "out" ? "disabled" : ""}>Add to cart</button></div>`;
     return { title: Z.short(p), nav: "shop", html, mount: (app) => {
       const g = $("#pdGallery", app);
