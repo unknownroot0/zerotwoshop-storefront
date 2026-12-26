@@ -185,10 +185,11 @@
   };
   Z.pushRecent = (id) => { S.recent = [id].concat(S.recent.filter((x) => x !== id)).slice(0, 8); Z.save(); };
 
-  /* ---------- i18n (English / Bengali UI chrome) ---------- */
+  /* ---------- i18n (English / Bengali, whole site except client reviews) ---------- */
   const LKEY = "zts_lang";
   let lang;
   try { lang = localStorage.getItem(LKEY) === "bn" ? "bn" : "en"; } catch (e) { lang = "en"; }
+  Z.lang = () => lang;
   const DICT = {
     en: {
       "Shop all": "Shop all", "Club jerseys": "Club jerseys", "World Cup 2026": "World Cup 2026",
@@ -207,16 +208,56 @@
       "Recently viewed": "সদ্য দেখেছেন", "You may also like": "আপনার পছন্দ হতে পারে", "View all": "সব দেখুন",
     },
   };
-  Z.lang = () => lang;
+  if (window.ZTS_I18N_RAW) Object.assign(DICT.bn, window.ZTS_I18N_RAW);
+  /* late-loaded scripts (i18n.js) can merge more keys into the dictionary */
+  Z.addDict = (map) => { Object.assign(DICT.bn, map); };
   Z.t = (s) => (DICT[lang] || DICT.en)[s] || s;
   Z.setLang = (l) => {
     lang = l === "bn" ? "bn" : "en";
     try { localStorage.setItem(LKEY, lang); } catch (e) {}
+    applyCatalogue();
     document.documentElement.setAttribute("lang", lang);
     Z.renderChrome(); Z.render();
+    translateStatic();
   };
   Z.toggleLang = () => Z.setLang(lang === "en" ? "bn" : "en");
-  if (lang !== "en") document.addEventListener("DOMContentLoaded", () => document.documentElement.setAttribute("lang", lang));
+
+  /* Product catalogue swap (names/clubs/colours/leagues). Reviews are never touched. */
+  function applyCatalogue() {
+    const I = Z.i18n, P = Z.PRODUCTS; if (!I || !P) return;
+    if (!P[0].nameEn) P.forEach((p) => { p.nameEn = p.name; p.clubEn = p.club; p.colourEn = p.colour; });
+    const bn = lang === "bn";
+    P.forEach((p) => {
+      const tr = bn ? I.PROD[p.id] : null;
+      p.name = tr ? tr[1] : p.nameEn;
+      p.club = tr ? tr[0] : p.clubEn;
+      p.colour = tr ? tr[2] : p.colourEn;
+      p.league = p.cat === "Club" ? ((Z.LEAGUE_OF[p.clubEn] || "More clubs")) : "National";
+    });
+  }
+
+  /* Translate static HTML (index.html shell + any hard-coded strings) after each render. */
+  function trText(el) {
+    if (el && el.children.length === 0 && el.textContent && el.textContent.trim()) {
+      const o = Z.t(el.textContent); if (o !== el.textContent) el.textContent = o;
+    }
+  }
+  function translateStatic(root) {
+    if (lang !== "bn") return;
+    root = root || document.body;
+    const skip = root.closest ? root.closest(".review") : null;
+    if (skip) return;
+    Z.$$("h1,h2,h3,h4,p,li,td,th,figcaption,summary,label,a,button,span,b,strong,small,caption", root).forEach((el) => { if (!el.closest(".review")) trText(el); });
+    Z.$$("[placeholder]", root).forEach((el) => { el.placeholder = Z.t(el.placeholder); });
+    Z.$$("[aria-label]", root).forEach((el) => { el.setAttribute("aria-label", Z.t(el.getAttribute("aria-label"))); });
+    Z.$$("[title]", root).forEach((el) => { el.setAttribute("title", Z.t(el.getAttribute("title"))); });
+  }
+  Z.translateStatic = translateStatic;
+  if (lang !== "en") {
+    applyCatalogue();
+    document.documentElement.setAttribute("lang", lang);
+    Z.bootLang = () => { applyCatalogue(); Z.renderChrome(); Z.render(); translateStatic(); };
+  }
   Z.syncBadges = () => {
     const set = (sel, n) => Z.$$(sel).forEach((el) => { el.textContent = n; el.hidden = !n; });
     set("[data-cart-count]", S.cart.reduce((a, l) => a + l.qty, 0));
@@ -398,6 +439,7 @@ ${stock}${o.shop ? `<span class="btn btn-outline btn-sm btn-block pcard-cta" ari
     const app = $("#app"); app.innerHTML = res.html; document.title = (res.title ? res.title + " · " : "") + "ZeroTwoShop";
     Z.$$("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === res.nav));
     if (res.mount) res.mount(app);
+    translateStatic(app);
     if (!keepScroll) { window.scrollTo(0, 0); const h = Z.$("h1", app); if (h) { h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) {} } }
     Z.syncBadges();
   };

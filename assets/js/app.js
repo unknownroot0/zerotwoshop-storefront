@@ -141,5 +141,7 @@ ${PLAIN.map((l) => `<a href="${l[0]}" class="nav-top ${l[2] || ""}">${Z.t(l[1])}
   window.addEventListener("hashchange", () => { markNav(); hideSug(); closeMega(); const i = inp(); if (i && !location.hash.startsWith("#/search")) i.value = ""; });
 
   /* start */
-  Z.renderChrome(); Z.renderCartDrawer(); Z.render();
+  if (Z.lang() === "bn") document.documentElement.setAttribute("lang", "bn");
+  Z.renderChrome(); Z.renderCartDrawer(); Z.render(); Z.translateStatic();
+  if (Z.bootLang) Z.bootLang();
 })();

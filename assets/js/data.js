@@ -58,14 +58,14 @@
   /* Demo reviews. Every product shows a deterministic subset (see ZTS.reviewsFor). */
   Z.REVIEWS = [
     { n: "Arif H.", city: "Dhaka", r: 5, d: "2026-12-14", size: "L", t: "Player version quality is exactly like the match kits. Size chart was spot on — went true to size." },
-    { n: "Tanvir R.", city: "Chattogram", r: 5, d: "2026-12-09", size: "M", t: "Ordered with name and number printing. Checked it with the courier, paid cash. Zero hassle." },
-    { n: "Nusrat J.", city: "Khulna", r: 4, d: "2026-12-02", size: "XXL", t: "Delivery took 3 days outside Dhaka as promised. XXL fitting is generous — check the size guide." },
+    { n: "Tanvir R.", city: "Chattogram", r: 5, d: "2026-12-09", size: "M", t: "অর্ডার করেছিলাম নাম আর নম্বর প্রিন্ট সহ। কোরিয়ার সামনে খুলে দেখে ক্যাশ পেমেন্ট করলাম, একদম ঝামেলা ছাড়া।" },
+    { n: "Nusrat J.", city: "Khulna", r: 4, d: "2026-12-02", size: "XXL", t: "ঢাকার বাইরে ৩ দিন লেগেছিল, বলা সময়মতোই। XXL ফিট একটু বড় — সাইজ গাইডটা দেখে নিলে ভালো হয়।" },
     { n: "Sabbir A.", city: "Sylhet", r: 5, d: "2026-11-27", size: "XL", t: "The crest is heat-sealed and sharp. Fabric feels light and breathable. Wore it to the match day." },
-    { n: "Mehnaz K.", city: "Rajshahi", r: 4, d: "2026-11-21", size: "S", t: "Fit is slim in the player version, so I would size up if you are between sizes. Printing looks clean." },
+    { n: "Mehnaz K.", city: "Rajshahi", r: 4, d: "2026-11-21", size: "S", t: "প্লেয়ার ভার্সনে ফিট স্লিম, মাঝামাঝি সাইজে থাকলে এক সাইজ আপ নেবেন। প্রিন্টিং একদম পরিষ্কার হয়েছে।" },
     { n: "Rafi M.", city: "Dhaka", r: 5, d: "2026-11-18", size: "M", t: "Arrived next day inside Dhaka. Opened the parcel in front of the courier, everything was right." },
-    { n: "Tasnim F.", city: "Cumilla", r: 5, d: "2026-11-11", size: "L", t: "Gift for my brother. He loved it. The packaging was tidy and nothing was creased." },
+    { n: "Tasnim F.", city: "Cumilla", r: 5, d: "2026-11-11", size: "L", t: "ভাইকে গিফট দিয়েছিলাম, ও অনেক খুশি হয়েছে। প্যাকেজিংও পরিপাটি, জার্সিতে কোনো ভাঁজও ছিল না।" },
     { n: "Imran S.", city: "Gazipur", r: 4, d: "2026-11-05", size: "XL", t: "Good value for a player edition. I wish there were more colourways, but the quality is solid." },
-    { n: "Farhana B.", city: "Rangpur", r: 5, d: "2026-10-29", size: "M", t: "Easy to order with cash on delivery. The jersey matched the photos and the size guide." },
+    { n: "Farhana B.", city: "Rangpur", r: 5, d: "2026-10-29", size: "M", t: "ক্যাশ অন ডেলিভারিতে অর্ডার করা খুব সহজ ছিল। ছবিতে আর সাইজ গাইডে যেমন দেখাছিল তেমনই পেয়েছি।" },
   ];
 
   Z.COUPONS = {
@@ -106,4 +106,15 @@
   ];
 
   Z.POPULAR_SEARCHES = ["Real Madrid", "Argentina", "Bangladesh", "Retro", "Barcelona", "Arsenal"];
+  /* Bengali search aliases so Bangla queries match English product data (and vice versa). */
+  Z.SEARCH_ALIAS = [
+    ["রিয়েল মাদ্রিদ", "real madrid"], ["আর্জেন্টিনা", "argentina"], ["বাংলাদেশ", "bangladesh"],
+    ["ব্রাজিল", "brazil"], ["বার্সেলোনা", "barcelona"], ["আর্সেনাল", "arsenal"], ["রেট্রো", "retro"],
+    ["লিভারপুল", "liverpool"], ["মানচেস্টার সিটি", "manchester city"], ["ম্যানচেস্টার সিটি", "manchester city"],
+    ["মানচেস্টার ইউনাইটেড", "manchester united"], ["ম্যানচেস্টার ইউনাইটেড", "manchester united"],
+    ["বায়ার্ন", "bayern"], ["পিএসজি", "psg paris"], ["পর্তুগাল", "portugal"], ["ইতালি", "italy"],
+    ["ইংল্যান্ড", "england"], ["ফ্রান্স", "france"], ["স্পেন", "spain"], ["জার্মানি", "germany"],
+    ["নেদারল্যান্ডস", "netherlands"], ["চেলসি", "chelsea"], ["মিলান", "milan"], ["ডর্টমুন্ড", "dortmund"],
+    ["অ্যাটলেটিকো", "atletico"], ["য়ুভেন্টাস", "juventus"], ["ওয়ার্ল্ড কাপ", "world cup"], ["সেল", "sale"],
+  ];
 })();

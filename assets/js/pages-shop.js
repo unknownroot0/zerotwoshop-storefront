@@ -141,7 +141,7 @@
     if (!SORTS.some((s) => s[0] === SH.sort)) SH.sort = "feat";
   }
   function filtered() {
-    const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), q = norm(SH.q), min = SH.min === "" ? 0 : +SH.min, max = SH.max === "" ? Infinity : +SH.max;
+    const norm = (t) => { let x = String(t).toLowerCase(); (Z.SEARCH_ALIAS || []).forEach((a) => { if (x.includes(a[0])) x = x.split(a[0]).join(a[1]); }); return x.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }, q = norm(SH.q), min = SH.min === "" ? 0 : +SH.min, max = SH.max === "" ? Infinity : +SH.max;
     let list = Z.PRODUCTS.filter((p) => {
       if (SH.cat.length && !SH.cat.some((c) => (c === "Retro" ? p.retro : p.cat === c))) return false;
       if (SH.team.length && !SH.team.includes(p.club)) return false;
@@ -153,7 +153,7 @@
       if (SH.isNew && !p.isNew) return false;
       if (SH.stock && p.stock === "out") return false;
       if (p.price < min || p.price > max) return false;
-      if (q && !q.split(/\s+/).every((w) => norm(p.name + " " + p.club + " " + p.cat + " " + p.league + " " + (p.retro ? "retro" : "") + (p.wc ? " world cup 2026 worldcup" : "") + " " + p.colour).includes(w))) return false;
+      if (q && !q.split(/\s+/).every((w) => norm(p.name + " " + p.nameEn + " " + p.club + " " + p.clubEn + " " + p.cat + " " + p.league + " " + (p.retro ? "retro" : "") + (p.wc ? " world cup 2026 worldcup" : "") + " " + p.colour).includes(w))) return false;
       return true;
     });
     const s = SH.sort;
@@ -263,7 +263,7 @@ ${sec("Availability &amp; offers", `<label class="check"><input type="checkbox" 
   function buyHTML() {
     const p = PD.p, r = Z.rating(p), u = pdPrice(), off = u.was ? Math.round((1 - u.now / u.was) * 100) : 0, out = p.stock === "out";
     const ready = !!PD.size && !out;
-    const stock = out ? `<p class="stock out">${icon("alert", 16)} Sold out</p>` : p.stock === "low" ? `<p class="stock low">${icon("clock", 16)} Low stock — order soon</p>` : `<p class="stock">${icon("check", 16)} In stock — dispatched within 24 hours</p>`;
+    const stock = out ? `<p class="stock out">${icon("alert", 16)} ${Z.t("Sold out")}</p>` : p.stock === "low" ? `<p class="stock low">${icon("clock", 16)} ${Z.t("Low stock — order soon")}</p>` : `<p class="stock">${icon("check", 16)} ${Z.t("In stock — dispatched within 24 hours")}</p>`;
     const sizeMsg = PD.err ? `<span class="err-inline">${esc(PD.err)}</span>` : PD.size ? `<b>${PD.size}</b> selected${["XXL", "XXXL"].includes(PD.size) ? ` · includes +${BD(C.XL_FEE)} large-size charge` : ""} · ${PD.version === "fan" ? "Fan" : "Player"} version` : `Select a size. XXL and XXXL add ${BD(C.XL_FEE)}, shown before you pay.`;
     const z = PD.zone, tot = u.now * PD.qty;
     return `
@@ -290,7 +290,7 @@ ${stock}
 <p class="hint">The back preview updates as you type. It is printed exactly as typed.</p></fieldset>
 
 <div class="buyrow"><div class="qty" role="group" aria-label="Quantity"><button type="button" data-action="pdQty" data-d="-1" aria-label="Decrease quantity" ${PD.qty <= 1 ? "disabled" : ""}>${icon("minus", 16)}</button><output id="pdQty" aria-live="polite">${PD.qty}</output><button type="button" data-action="pdQty" data-d="1" aria-label="Increase quantity" ${PD.qty >= C.MAX_QTY ? "disabled" : ""}>${icon("plus", 16)}</button></div>
-<button type="button" class="btn btn-lg" data-action="pdAdd" ${out ? "disabled" : ""}>Add to cart · ${BD(tot)}</button>
+<button type="button" class="btn btn-lg" data-action="pdAdd" ${out ? "disabled" : ""}>${Z.t("Add to cart")} · ${BD(tot)}</button>
 <button type="button" class="btn btn-lg btn-accent" data-action="pdBuy" ${out ? "disabled" : ""}>Buy now</button>
 <button type="button" class="icon-btn outline wish-pd${S.wish.includes(p.id) ? " on" : ""}" data-action="wish" data-id="${p.id}" data-wish="${p.id}" aria-pressed="${S.wish.includes(p.id)}" aria-label="${S.wish.includes(p.id) ? "Remove from" : "Add to"} wishlist">${icon("heart", 22)}</button></div>
 ${ready || out ? "" : `<p class="opt-msg center-m">Choose a size to add this jersey to your cart.</p>`}
